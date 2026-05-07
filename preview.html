@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>語言切換按鍵 — 預覽</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400&family=Open+Sans+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #040404;
+    color: #e9e9e9;
+    font-family: 'Noto Serif TC', serif;
+    font-weight: 300;
+  }
+
+  /* ── Header row (沙漠風情) ── */
+  .header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 32px 48px;
+    border-bottom: 1px solid rgba(233,233,233,0.15);
+  }
+  .site-title {
+    font-family: 'Open Sans Condensed', 'Open Sans', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #e9e9e9;
+  }
+
+  /* ── Toggle button ── */
+  #aod-lang-toggle {
+    background: transparent;
+    border: 1px solid #e9e9e9;
+    color: #e9e9e9;
+    font-family: 'Open Sans Condensed', 'Open Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 6px 14px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  #aod-lang-toggle:hover { color: #fef100; border-color: #fef100; }
+
+  /* ── Hero section ── */
+  .hero {
+    text-align: center;
+    padding: 80px 48px 60px;
+  }
+  .poem {
+    font-size: 20px;
+    line-height: 3;
+    letter-spacing: 0.25em;
+    color: #e9e9e9;
+  }
+  .tagline {
+    margin-top: 40px;
+    font-size: 14px;
+    letter-spacing: 0.12em;
+    color: #aaa;
+  }
+
+  /* ── Nav links ── */
+  .nav-links {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 48px;
+    flex-wrap: wrap;
+    border-top: 1px solid rgba(233,233,233,0.15);
+  }
+  .nav-links a {
+    color: #e9e9e9;
+    text-decoration: none;
+    font-family: 'Open Sans Condensed', sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: #fef100; }
+
+  /* ── Footer ── */
+  footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 12px;
+    color: #666;
+    border-top: 1px solid rgba(233,233,233,0.1);
+  }
+
+  /* ── Demo label ── */
+  .demo-badge {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    background: #fef100;
+    color: #040404;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    font-family: monospace;
+    z-index: 999;
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-badge">PREVIEW MODE</div>
+
+<!-- 沙漠風情 row -->
+<div class="header-row">
+  <span class="site-title" data-key="title">沙漠風情</span>
+  <button id="aod-lang-toggle">EN</button>
+</div>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="poem">
+    <div data-key="line1">有 一 天 心 出 走 了</div>
+    <div data-key="line2">心 看 到 了 山</div>
+    <div data-key="line3">心 看 到 了 海</div>
+    <div data-key="line4">心 好 快 樂</div>
+  </div>
+  <p class="tagline" data-key="tagline">台東花蓮之間 沙漠屋坐落無名海灘</p>
+</div>
+
+<!-- Nav -->
+<div class="nav-links">
+  <a href="#" data-key="nav1">交通指引 ✚</a>
+  <a href="#" data-key="nav2">房型 ✚</a>
+  <a href="#" data-key="nav3">訂房 ✚</a>
+  <a href="#" data-key="nav4">民宿系列 ✚</a>
+  <a href="#" data-key="nav5">雙濱在地文化 ✚</a>
+</div>
+
+<!-- Footer -->
+<footer>
+  <span data-key="copyright">Copyright © 2026 沙漠風情官網</span>
+  &nbsp;|&nbsp;
+  <span data-key="rights">保留一切權利</span>
+</footer>
+
+<script>
+var STORAGE_KEY = 'aod-lang';
+var currentLang = localStorage.getItem(STORAGE_KEY) || 'zh';
+
+var translations = {
+  zh: {
+    title: '沙漠風情',
+    line1: '有 一 天 心 出 走 了',
+    line2: '心 看 到 了 山',
+    line3: '心 看 到 了 海',
+    line4: '心 好 快 樂',
+    tagline: '台東花蓮之間 沙漠屋坐落無名海灘',
+    nav1: '交通指引 ✚',
+    nav2: '房型 ✚',
+    nav3: '訂房 ✚',
+    nav4: '民宿系列 ✚',
+    nav5: '雙濱在地文化 ✚',
+    copyright: 'Copyright © 2026 沙漠風情官網',
+    rights: '保留一切權利'
+  },
+  en: {
+    title: 'Art of Desert',
+    line1: 'One day, the heart wandered away',
+    line2: 'The heart saw mountains',
+    line3: 'The heart saw the sea',
+    line4: 'The heart was overjoyed',
+    tagline: 'Between Taitung and Hualien, the Desert House sits on a nameless beach',
+    nav1: 'Location / Directions ✚',
+    nav2: 'Room Types ✚',
+    nav3: 'Reservations ✚',
+    nav4: 'Accommodation Series ✚',
+    nav5: 'Shuangbin Local Culture ✚',
+    copyright: 'Copyright © 2026 Art of Desert',
+    rights: 'All Rights Reserved'
+  }
+};
+
+function applyLang(lang) {
+  var t = translations[lang];
+  document.querySelectorAll('[data-key]').forEach(function(el) {
+    el.textContent = t[el.dataset.key] || el.textContent;
+  });
+  document.getElementById('aod-lang-toggle').textContent = lang === 'zh' ? 'EN' : '中';
+  document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'en';
+}
+
+document.getElementById('aod-lang-toggle').addEventListener('click', function() {
+  currentLang = currentLang === 'zh' ? 'en' : 'zh';
+  localStorage.setItem(STORAGE_KEY, currentLang);
+  applyLang(currentLang);
+});
+
+applyLang(currentLang);
+</script>
+</body>
+</html>
